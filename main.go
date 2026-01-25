@@ -1,22 +1,32 @@
 package main
 
 import (
-	"fmt"
-	"testGit/bugs"
-	"testGit/bugulma"
-	"testGit/mods"
+	"interfaces/payments"
+	"interfaces/payments/methods"
+
+	"github.com/k0kubun/pp"
 )
 
 func main() {
-	fmt.Println("Hello world")
+	// Выбираем метод оплаты
+	// method := methods.NewBank()   // Оплата через банк
+	// method := methods.NewPayPal() // Оплата через PayPal
+	method := methods.NewCrypto() // Оплата через крипто-кошелёк
 
-	mods.ModOne()
+	// Создаём модуль проведения оплат
+	paymentModule := payments.NewPaymentModule(method)
 
-	chucha := bugs.New("Кирилл", 17, "Мальчик")
+	// Проводим 3 оплаты
+	paymentModule.Pay("Бургер", 5)
+	phonePaymentID := paymentModule.Pay("Телефон", 500)
+	paymentModule.Pay("Игра", 20)
 
-	chucha.InfaOChele()
+	// По сохранённому ID оплаты за телефон, мы отменяем эту самую оплату
+	paymentModule.Cancel(phonePaymentID)
 
-	bug := bugulma.New("Понос", "Обосранной травы")
+	// Получаем информацию по всем проведённым оплатам
+	allInfo := paymentModule.AllInfo()
 
-	bug.InfoOfAlco()
+	// Выводим эту информацию в консоль
+	pp.Println("Информация по всем проведённым оплатам:", allInfo)
 }
