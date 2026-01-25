@@ -8,6 +8,10 @@ import (
 )
 
 func main() {
+
+
+
+	
 	// Выбираем метод оплаты
 	// method := methods.NewBank()   // Оплата через банк
 	// method := methods.NewPayPal() // Оплата через PayPal
